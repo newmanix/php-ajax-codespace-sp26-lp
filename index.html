@@ -1,14 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>AJAX with PHP</title>
+    <meta charset="UTF-8" />
+    <title>Dynamic Quote Transitions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Qwitcher+Grypen&family=Shadows+Into+Light&family=Tulpen+One&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fcfbfa;
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            transition: background-color 0.5s ease;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* The Animation Target */
+        #result {
+            margin-top: 40px;
+            color: rgb(32, 1, 18);
+            font-size: 4em;
+            min-height: 150px; /* Prevents the page content from jumping drastically */
+        }
+
+        /* The Animation Utility Class managed by JS */
+        .fade-in {
+            animation: quoteFade 1.2s ease-in-out forwards;
+        }
+
+        @keyframes quoteFade {
+            0% {
+                opacity: 0;
+                transform: translateY(10px); /* Subtle upward slide */
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>AJAX Test</h1>
-  <button id="fetchData">Fetch Data</button>
-  <div id="result"></div>
 
-  <script src="script.js"></script>
+    <h1>Dynamic Portfolio Quote Generator</h1>
+    <button onclick="getRandomQuote()">Fetch New Quote Now</button>
+    
+    <div id="result"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
